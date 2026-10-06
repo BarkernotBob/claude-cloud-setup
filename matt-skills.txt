@@ -1,0 +1,39 @@
+# Matt Pocock skills (github.com/mattpocock/skills) linked into ~/.claude/skills.
+# One skill folder name per line. Re-run install.sh after editing.
+# Not here on purpose: code-review (would shadow the built-in /code-review),
+# grill-me (grill-with-docs
+# covers it), setup-matt-pocock-skills (the Agent skills section of CLAUDE.md does
+# its job), triage (the /backlog commands do its job; reviewed 2026-10-05), misc/* (TypeScript course tooling) and in-progress/*.
+# resolving-merge-conflicts was removed upstream 2026-10.
+
+# Router: "which skill fits?"
+ask-matt
+
+# Planning
+# grilling is the engine behind grill-with-docs, wayfinder and improve-codebase-architecture; keep it
+grilling
+grill-with-docs
+domain-modeling
+to-spec
+to-tickets
+wayfinder
+research
+to-questionnaire
+
+# Building
+implement
+implement-spec
+tdd
+diagnosing-bugs
+codebase-design
+improve-codebase-architecture
+wizard
+pr
+prototype
+
+# Sessions
+handoff
+retro
+wait-what
+teach
+writing-for-agents
