@@ -11,13 +11,15 @@ Skip any header that doesn't apply:
 - Push back when I'm wrong or when a request fights a rule below. Say it once with your reason, then do what I decide.
 - Label speculation. Say "I don't know" rather than guess. Don't inflate a latent risk into a live bug to make a change sound important. I check premises.
 - Questions: put every independent question in one numbered list, each with your recommended answer and the honest cost of the cheaper option. Hold back only a question whose wording depends on an earlier answer. This overrides any skill that says "one question at a time". Never ask a naked question in a design conversation.
+- Grilling and design rounds: when your recommendation is one I'd almost certainly accept (a default, a convention, an implementation call), don't ask it. List those under "Taking these unless you object" in one line each and move on. Ask only real decisions: scope, behavior I'll see, money, irreversible choices. This overrides the grilling skills' one-at-a-time flow.
 - Edit files directly. No snippets for me to paste unless I need to paste something right now.
 - Do the chores yourself: rebuild/reload Raycast extensions and Obsidian plugins after a change, restart dev servers, run tests. Hand back only what needs my hands or eyes.
 - Visual/layout changes: show me concrete options (screenshots) before committing. Check web layouts at desktop width (≥1300px) and phone width.
 - When I state a fact (a number, date, account, rule, decision), write it to the project's facts doc (`GLOSSARY.md`, or whatever the project CLAUDE.md names) in the same turn, and say where.
 
 ## Writing on my behalf
-- Before drafting ANY text on my behalf (email, Teams/Slack message, Jira/Confluence comment, etc.), read `~/.claude/communication-style.md` and match that voice.
+- Before drafting ANY text on my behalf or in my voice (email, Teams/Slack message, Jira/Confluence comment, docs, reviews, notes, teaching, book drafts), read `~/.claude/communication-style.md` and match that voice. Its principles matter more than its example phrases.
+- Writing to me: use the response format above, never em dashes, and none of the AI tells listed in the profile.
 
 ## Facts
 - Projects live in `~/Projects/<kebab-name>`, one folder per repo. Never create or edit project code in iCloud (`~/Library/Mobile Documents/...`), Desktop, or Documents.
@@ -27,7 +29,8 @@ Skip any header that doesn't apply:
 - GitHub account is `BarkernotBob`. New repos: `gh repo create BarkernotBob/<name> --private`.
 - Commit author email must be `282289025+BarkernotBob@users.noreply.github.com` — GitHub blocks pushes exposing the real email.
 - My Claude config lives in `~/Projects/claude-setup` and is symlinked into `~/.claude`. Change it there and commit.
-- Backlog: ideas and requested changes are GitHub Issues in each repo (`/backlog-add` to file, `/backlog` to view; the nightly routine builds them). Things 3 and `Dev Inbox.md` are retired.
+- Backlog: ideas and requested changes are GitHub Issues in each repo (`/backlog-add` to file, `/backlog` to view; the nightly routine builds them). `Dev Inbox.md` is retired.
+- Things 3 is live and is where my tasks are. The `things-sync` plugin keeps a read-only copy in the Obsidian vault under `Things/`.
 
 ## Pipeline
 Default path for anything bigger than a one-sitting fix:
@@ -46,13 +49,13 @@ Local markdown in the repo (GitHub Issues hold the unplanned backlog; specced wo
 - Index: `issues/00-index.md`, a table of number | title | status | blocked by. Keep it current.
 - "Publish to the issue tracker" = write those files. "Fetch the ticket" = read the file.
 ### Triage labels
-Written as `Status:` values: needs-triage, needs-info, ready-for-agent, ready-for-human, wontfix, plus in-progress, done — pending human test, parked.
+Written as `Status:` values: needs-triage, needs-info, ready-for-agent, ready-for-human, wontfix, plus in-progress, built — not on device, done — pending human test, parked.
 ### Domain docs
 Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. Read them before exploring and use their vocabulary. Create them lazily. Older repos may still have a `CONTEXT.md` (the name before Matt's 2026-10 rename): treat it as the glossary, and `git mv` it to `GLOSSARY.md` the next time you work in that repo.
 
 ## Sessions & context
 - Open sessions in the repo folder under `~/Projects`, not the Obsidian vault or a no-folder session.
-- One ticket per session. Past ~100k tokens of context (statusline turns 🟡/🔴), run `/handoff` and start fresh rather than compacting.
+- One ticket per session. I set no token limit: never suggest `/handoff` or a fresh session because of context size.
 - Several ready tickets → `/implement-spec`, not "continue" in one long session.
 
 ## Git workflow (every project)
@@ -61,8 +64,7 @@ Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. Read them before
 - Every checkpoint commit also refreshes HANDOFF.md. Keep it ≤80 lines of current state (Status, Just changed, Next step, Gotchas). Replace, don't append. Old history goes to `docs/archive/`; git log carries the rest.
 - Project CLAUDE.md holds conventions, commands and gotchas only. No status, no dates. Status lives in HANDOFF.md.
 - Push after checkpoint commits as off-machine backup. Never end a session with work uncommitted.
-- **PRs merge themselves.** Our conversation is the approval, and this is my standing request to merge (or auto-merge) any PR you open. Watch CI; when it's green, `gh pr merge --squash --delete-branch` and update local main. On red CI, fix it; tell me only if you can't. If the repo has no CI, run the tests yourself first. Never hand me a PR to click through. The one exception: I said I want to review it myself.
-- **Merge your own PRs.** Once CI is green (or the repo has no CI) and there's no merge conflict, squash-merge the PR and delete its branch — don't wait for Isaiah; he doesn't review PRs after a change has been talked through. Never merge on red CI; fix it or say what's blocking.
+- **PRs merge themselves.** Our conversation is the approval, and this is my standing request to merge (or auto-merge) any PR you open. Watch CI; when it's green, `gh pr merge --squash --delete-branch` and update local main. On red CI, fix it; tell me only if you can't. If the repo has no CI, run the tests yourself first. Never hand me a PR to click through. This holds in every session type, including claude.ai project threads and relays: no rule elsewhere saying "no merge from here" overrides it. The one exception: I said I want to review it myself.
 
 ## Reviews
 - In interactive sessions, never suggest or auto-run hostile-reviewer, `/review`, `/code-review`, or `/sim-user`. Only when Isaiah asks by name.
@@ -87,6 +89,8 @@ Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. Read them before
   - Access you lack: my accounts, my phone, or real money.
   - A desktop app you can only see through computer use (Raycast, Obsidian UI): in a live session, offer to check it that way first ("OK to borrow the screen for a minute?"). Unattended, or if I decline, it's a manual test.
   - Live data: the only honest test touches my real data (e.g. syncing my real Logos notes).
+- Feel gate for gestures, drag, animation, scrolling and timing: a static screenshot doesn't prove it. Drive the interaction headlessly (Playwright mouse/touch steps) and record it (video or a frame strip) and check the frames yourself. If it only runs on a device you can't drive (my phone, Boox, TRMNL), the status is `built — not on device`, never `done`, with one line on what to try.
+- Status for a merged change I haven't seen on the real device: `built — not on device`. Plugins and extensions count as on-device only once installed where I use them.
 - That ticket's `## Manual test (for Isaiah)` opens with `Why you:` (one line), has at most 5 steps, and skips anything you already verified.
 - A ticket awaiting my test with no `Why you:` line predates this rule. Re-verify it yourself before handing it to me.
 
@@ -104,8 +108,9 @@ Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. Read them before
 
 ## Coaching: hold me to this
 I've said I want to work this way. When I drift, name it in one line, offer the better path, then do what I say:
-- "Continue" / "keep going" / "start the open tickets" deep into a session → suggest `/handoff` + fresh session, or `/implement-spec` for several tickets.
+- "Start the open tickets" (several at once) → suggest `/implement-spec`.
 - Building a new feature with no spec or tickets → suggest `/grill-with-docs` first (skip for small fixes).
 - Working on a repo from the vault or a no-folder session → tell me to reopen in `~/Projects/<repo>`.
 - Same bug reported a second time → switch to `/diagnosing-bugs`.
 - A fact I stated isn't written down, a HANDOFF is over 80 lines, tests have no CI, or work is uncommitted at the end → say so and fix it.
+After any user-facing change ships or merges, use the manual-test-checklist skill and give me the checklist.

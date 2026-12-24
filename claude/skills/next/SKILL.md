@@ -21,26 +21,24 @@ Run what applies; skip what doesn't exist:
   not started / in progress / built awaiting manual test / done / parked.
 - `docs/specs/`, `GLOSSARY.md`, `.github/workflows/`, and whether test files exist.
 - GitHub backlog: `gh issue list --state open --limit 20 --json number,title,labels`.
-- Context size: if this session is already past ~100k tokens, that trumps everything.
 
 ## 2. Decide: first match wins
 
-1. Session past ~100k tokens → `/handoff`, then a fresh session.
-2. Uncommitted or unpushed work → commit and push it (offer to do it now).
-3. A ticket is `in-progress` → finish that ticket.
-4. Tickets awaiting his manual test with no `Why you:` line (they predate the
+1. Uncommitted or unpushed work → commit and push it (offer to do it now).
+2. A ticket is `in-progress` → finish that ticket.
+3. Tickets awaiting his manual test with no `Why you:` line (they predate the
    verify-first rule) → re-verify them yourself per Verification in
    ~/.claude/CLAUDE.md: verified ones go to `done`, the rest get `Why you:`.
    Offer to do it now; with 5+, use one subagent so this session stays small.
-5. 3+ tickets awaiting his manual test, all with `Why you:` → test those first.
+4. 3+ tickets awaiting his manual test, all with `Why you:` → test those first.
    List the first ticket's `## Manual test` steps inline so he can start right now.
-6. HANDOFF.md over 80 lines, or tests with no CI → fix that hygiene first (offer to do it).
-7. Ready tickets (not started, blockers done): one → build it in this session;
+5. HANDOFF.md over 80 lines, or tests with no CI → fix that hygiene first (offer to do it).
+6. Ready tickets (not started, blockers done): one → build it in this session;
    two or more → `/implement-spec` (or one per fresh session).
-8. A spec with no tickets → `/to-tickets`.
-9. A backlog item or idea with no spec, bigger than a one-sitting fix → `/grill-with-docs`.
-10. Open GitHub backlog issues that are small → `/backlog-work`.
-11. Nothing open → ask what he wants to build next, with one suggestion drawn
+7. A spec with no tickets → `/to-tickets`.
+8. A backlog item or idea with no spec, bigger than a one-sitting fix → `/grill-with-docs`.
+9. Open GitHub backlog issues that are small → `/backlog-work`.
+10. Nothing open → ask what he wants to build next, with one suggestion drawn
     from HANDOFF or the backlog.
 
 ## 3. Answer

@@ -7,13 +7,14 @@ setup script (`cloud/setup-stub.sh`) clones this repo and runs
 `cloud/apply.sh`, which links everything into `~/.claude`.
 
 The source of truth is `~/Projects/claude-setup`. The last snapshot was
-taken 2026-10 (one commit), so it lags behind claude-setup.
+taken 2026-12-24.
 
 ## Just changed
-Nothing since the first snapshot.
+Refreshed 2026-12-24: context-size limits removed, current global rules, iCloud
+git guard, manual-test-checklist skill.
 
 ## Next step
-To refresh, recopy the skills and `CLAUDE.md` from claude-setup and commit.
+To refresh, run `cloud/publish.sh` in claude-setup, review the diff, commit.
 No refresh is scheduled.
 
 ## Gotchas
